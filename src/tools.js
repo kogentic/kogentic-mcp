@@ -42,7 +42,7 @@ export function registerTools(server, client) {
   server.registerTool(
     'create_task',
     {
-      description: 'Create a coding or fix task. The task stays queued unless automatic starts are enabled. When they are enabled, Kogentic starts work on the task and can open a draft pull request, unless an approval gate is configured. The pull request is never merged.',
+      description: 'Create a coding or fix task. The task stays queued unless automatic starts are enabled. When they are enabled, Kogentic starts work on the task and can open a draft pull request, unless an approval gate is configured. Kogentic does not merge the pull request.',
       inputSchema: z.object({
         project_id: z.string().regex(/^[a-fA-F0-9]{24}$/).describe('Project id'),
         title: z.string().max(200).describe('Short task title'),
@@ -63,7 +63,7 @@ export function registerTools(server, client) {
   server.registerTool(
     'create_remediation_run',
     {
-      description: 'Open a remediation task for a production alert. The task stays queued unless automatic starts are enabled. When they are enabled, it starts automatically unless the account or project requires approval for that severity. The result is a draft pull request and is never merged.',
+      description: 'Open a remediation task for a production alert. The task stays queued unless automatic starts are enabled. When they are enabled, it starts automatically unless the account or project requires approval for that severity. The result is a draft pull request, which Kogentic does not merge.',
       inputSchema: z.object({
         project_id: z.string().regex(/^[a-fA-F0-9]{24}$/),
         source: z.enum(['merdienz', 'tracenz', 'shieldenz', 'datadog', 'pagerduty', 'generic']),
