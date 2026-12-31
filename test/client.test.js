@@ -144,7 +144,7 @@ describe('MCP client', () => {
       assert.deepEqual(names, [...TOOL_NAMES].sort());
       const create = listed.result.tools.find((tool) => tool.name === 'create_task');
       assert.match(create.description, /unless automatic starts are enabled/);
-      assert.match(create.description, /never merged/);
+      assert.match(create.description, /does not merge/);
     } finally {
       child.kill();
     }
